@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS CLF-C02 Concept Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">CLF-C02</span>
+      <h1>AWS Cloud Practitioner · Concept Game</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tela inicial: escolha do modo -->
+    <section id="start-screen" class="card">
+      <h2>Escolha o modo de jogo</h2>
+      <p class="lead">
+        Responda questões no estilo do exame <strong>AWS Certified Cloud Practitioner</strong>.
+        Acerte em sequência para ganhar bônus de combo e responda rápido para ganhar bônus de velocidade.
+      </p>
+
+      <div id="mode-grid" class="mode-grid"></div>
+
+      <p class="hint">Atalhos: teclas <kbd>A</kbd>–<kbd>D</kbd> para responder e <kbd>Enter</kbd> para avançar.</p>
+    </section>
+
+    <!-- Tela do quiz -->
+    <section id="quiz-screen" class="card" hidden>
+      <div class="hud">
+        <div class="hud-box">
+          <span class="hud-label">Pontos</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div id="hud-streak-box" class="hud-box">
+          <span class="hud-label">Sequência</span>
+          <strong id="hud-streak">0</strong>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">Tempo</span>
+          <strong id="hud-timer">0.0s</strong>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">Melhor</span>
+          <strong id="hud-best">0</strong>
+        </div>
+      </div>
+
+      <div class="quiz-header">
+        <span id="progress-text"></span>
+      </div>
+      <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+
+      <div class="tags">
+        <span id="q-domain" class="tag"></span>
+        <span id="q-category" class="tag tag-muted"></span>
+      </div>
+
+      <h2 id="q-text" class="question"></h2>
+
+      <ol id="options" class="options"></ol>
+
+      <div id="feedback" class="feedback" hidden aria-live="polite">
+        <strong id="feedback-title"></strong>
+        <p id="feedback-meta" class="feedback-meta"></p>
+        <p id="feedback-text"></p>
+        <h4 class="notes-title">Por que cada alternativa está certa ou errada</h4>
+        <ul id="option-notes" class="option-notes"></ul>
+      </div>
+
+      <div class="actions">
+        <button id="quit-btn" class="btn btn-ghost" type="button">Encerrar</button>
+        <button id="next-btn" class="btn btn-primary" type="button" hidden>Próxima questão</button>
+      </div>
+    </section>
+
+    <!-- Tela de resultado -->
+    <section id="result-screen" class="card" hidden>
+      <h2>Resultado</h2>
+      <div class="score-circle">
+        <span id="result-percent">0%</span>
+        <small id="result-count"></small>
+      </div>
+      <p id="result-message" class="result-message"></p>
+
+      <div class="hud hud-result">
+        <div class="hud-box">
+          <span class="hud-label">Pontos</span>
+          <strong id="result-score">0</strong>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">Melhor sequência</span>
+          <strong id="result-best">0</strong>
+        </div>
+      </div>
+
+      <h3>Desempenho por domínio</h3>
+      <div id="domain-breakdown" class="breakdown"></div>
+
+      <h3 id="review-title">Revisão dos erros</h3>
+      <ul id="review-list" class="review-list"></ul>
+
+      <button id="restart-btn" class="btn btn-primary" type="button">Escolher outro modo</button>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
