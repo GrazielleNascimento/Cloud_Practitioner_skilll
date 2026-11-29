@@ -3,9 +3,9 @@
  * Gerado conforme a skill .claude/skills/aws-clf-generator
  *
  * domain: 1 = Conceitos de Nuvem (25 questões)
- *         2 = Segurança e Conformidade (25 questões)
- *         3 = Tecnologia e Serviços de Nuvem (25 questões)
- *         4 = Cobrança, Preços e Suporte (25 questões)
+ *         2 = Segurança e Conformidade (26 questões)
+ *         3 = Tecnologia e Serviços de Nuvem (27 questões)
+ *         4 = Cobrança, Preços e Suporte (26 questões)
  *
  * "question" é HTML (usa <mark>); "options", "explanation" e "optionNotes" são texto puro.
  * "optionNotes" traz uma nota para cada alternativa, explicando por que ela está certa ou errada.
@@ -200,7 +200,7 @@ const QUESTIONS = [
       A: "AWS Region",
       B: "Edge location",
       C: "Availability Zone",
-      D: "Wavelength Zone",
+      D: "AWS Outposts",
     },
     correctAnswer: "A",
     explanation:
@@ -209,7 +209,7 @@ const QUESTIONS = [
       A: "Correta. A Region determina a localização geográfica dos recursos, e por isso é a base para residência de dados.",
       B: "Errada. Edge locations são pontos de cache da CDN; não são a unidade usada para definir onde os dados residem.",
       C: "Errada. Uma Availability Zone é um data center dentro de uma Region, sem definir sozinha o país de residência.",
-      D: "Errada. Wavelength Zones levam computação à borda das redes 5G, e não são o conceito de residência por região.",
+      D: "Errada. O AWS Outposts leva infraestrutura AWS para o data center do cliente; é uma solução híbrida, e não o conceito de Region que define onde os dados residem.",
     },
   },
   {
@@ -1746,7 +1746,7 @@ const QUESTIONS = [
     question:
       "Qual programa da AWS oferece <mark>uso gratuito limitado</mark> de determinados serviços por <mark>12 meses</mark> após a criação da conta?",
     options: {
-      A: "AWS Activate",
+      A: "AWS Pricing Calculator",
       B: "AWS Savings Plans",
       C: "AWS Marketplace",
       D: "AWS Free Tier",
@@ -1755,7 +1755,7 @@ const QUESTIONS = [
     explanation:
       "O AWS Free Tier inclui ofertas de 12 meses para novas contas, com limites de uso em serviços como EC2 e S3, além de ofertas sempre gratuitas com limites mensais.",
     optionNotes: {
-      A: "Errada. O AWS Activate é um programa de créditos para startups, e não um plano gratuito padrão.",
+      A: "Errada. O AWS Pricing Calculator estima custos antes da implantação; ele não oferece uso gratuito de serviços.",
       B: "Errada. Savings Plans são um modelo de desconto por compromisso, e não um programa de uso gratuito.",
       C: "Errada. O AWS Marketplace vende software de terceiros, cobrado à parte, sem uso gratuito por 12 meses.",
       D: "Correta. O Free Tier oferece uso gratuito limitado de serviços por 12 meses para contas novas.",
@@ -2221,6 +2221,94 @@ const QUESTIONS = [
       B: "Errada. Replicar em várias Regions aumenta a disponibilidade, mas também aumenta os custos.",
       C: "Errada. Dedicated Hosts são servidores físicos dedicados e costumam custar mais, não menos.",
       D: "Correta. Desligar recursos ociosos aplica a elasticidade e reduz custos ao pagar só pelo uso.",
+    },
+  },
+  {
+    id: 101,
+    domain: 3,
+    category: "Machine Learning",
+    question:
+      "Um time de negócios quer um <mark>assistente de IA generativa</mark> que responda perguntas sobre os <mark>dados e processos internos</mark> da empresa e <mark>resuma documentos</mark>, sem que a equipe precise construir um modelo do zero. Qual serviço da AWS atende a esse requisito?",
+    options: {
+      A: "Amazon Comprehend",
+      B: "Amazon Q",
+      C: "Amazon SageMaker AI",
+      D: "Amazon Textract",
+    },
+    correctAnswer: "B",
+    explanation:
+      "O Amazon Q é um assistente de IA generativa que responde perguntas e resume conteúdos com base em dados corporativos. A equipe usa o assistente pronto, sem construir ou treinar um modelo próprio.",
+    optionNotes: {
+      A: "Errada. O Amazon Comprehend analisa texto para extrair sentimento, entidades e idioma; não responde perguntas nem resume documentos.",
+      B: "Correta. O Amazon Q é um assistente de IA generativa pronto para uso, que responde perguntas e resume conteúdos com base em dados corporativos.",
+      C: "Errada. O Amazon SageMaker AI é uma plataforma para construir, treinar e implantar modelos de ML, o que exige que a equipe desenvolva a solução.",
+      D: "Errada. O Amazon Textract extrai texto e dados de documentos digitalizados; não responde perguntas nem gera resumos.",
+    },
+  },
+  {
+    id: 102,
+    domain: 2,
+    category: "Security & Compliance",
+    question:
+      "Um auditor externo precisa de <mark>relatórios de conformidade da AWS</mark>, como o SOC 2, e de <mark>acordos legais</mark> assinados com a AWS. Onde a empresa deve buscar esses documentos?",
+    options: {
+      A: "AWS Config",
+      B: "AWS Trusted Advisor",
+      C: "AWS Artifact",
+      D: "AWS Cost Explorer",
+    },
+    correctAnswer: "C",
+    explanation:
+      "O AWS Artifact é o portal de self-service que oferece relatórios de conformidade da AWS, como o SOC 2, e acordos legais, como o Business Associate Addendum (BAA), para download sob demanda.",
+    optionNotes: {
+      A: "Errada. O AWS Config avalia e registra a configuração dos recursos da conta; não entrega relatórios de conformidade da AWS.",
+      B: "Errada. O AWS Trusted Advisor verifica boas práticas de custo, segurança e desempenho da conta; não fornece relatórios de auditoria da AWS.",
+      C: "Correta. O AWS Artifact reúne relatórios de conformidade, como o SOC 2, e acordos legais para download sob demanda.",
+      D: "Errada. O AWS Cost Explorer analisa gastos e tendências de custo; não contém documentos de conformidade.",
+    },
+  },
+  {
+    id: 103,
+    domain: 3,
+    category: "Networking",
+    question:
+      "Uma aplicação global precisa de <mark>endereços IP estáticos</mark> e <mark>baixa latência</mark> para usuários em vários continentes, com o tráfego roteado pela <mark>rede global da AWS</mark>. Qual serviço atende a esse requisito?",
+    options: {
+      A: "AWS Global Accelerator",
+      B: "Amazon Route 53",
+      C: "Amazon CloudFront",
+      D: "AWS Direct Connect",
+    },
+    correctAnswer: "A",
+    explanation:
+      "O AWS Global Accelerator fornece endereços IP estáticos anycast e direciona o tráfego pela rede global da AWS até o endpoint saudável mais próximo, reduzindo a latência e melhorando a disponibilidade.",
+    optionNotes: {
+      A: "Correta. O Global Accelerator oferece IPs estáticos anycast e roteia o tráfego pela rede global da AWS para reduzir a latência.",
+      B: "Errada. O Amazon Route 53 é um serviço de DNS; resolve nomes para IPs, mas não fornece IPs estáticos nem roteia o tráfego pela rede global.",
+      C: "Errada. O Amazon CloudFront faz cache de conteúdo na borda; é indicado para conteúdo web, e não para IPs estáticos de tráfego arbitrário.",
+      D: "Errada. O AWS Direct Connect cria uma conexão privada dedicada entre o on-premises e a AWS; não atende usuários globais pela internet.",
+    },
+  },
+  {
+    id: 104,
+    domain: 4,
+    category: "Pricing/Billing",
+    question:
+      "Uma empresa superdimensionou suas instâncias EC2 e <mark>paga por capacidade ociosa</mark>. Ela quer <mark>recomendações baseadas no uso real</mark> para escolher o <mark>tamanho certo</mark> de cada recurso e reduzir custos. Qual serviço atende a essa necessidade?",
+    options: {
+      A: "AWS Budgets",
+      B: "AWS Pricing Calculator",
+      C: "AWS Cost and Usage Report (CUR)",
+      D: "AWS Compute Optimizer",
+    },
+    correctAnswer: "D",
+    explanation:
+      "O AWS Compute Optimizer analisa o histórico de uso de recursos como instâncias EC2 e recomenda tipos e tamanhos mais adequados, o que ajuda a reduzir custos sem perder desempenho.",
+    optionNotes: {
+      A: "Errada. O AWS Budgets define alertas quando gastos ou uso passam de limites; não recomenda o tamanho das instâncias.",
+      B: "Errada. O AWS Pricing Calculator estima custos de arquiteturas planejadas; não analisa o uso real de recursos existentes.",
+      C: "Errada. O AWS Cost and Usage Report (CUR) entrega dados detalhados de custo e uso; não gera recomendações de dimensionamento.",
+      D: "Correta. O Compute Optimizer usa métricas de uso real para sugerir o tamanho certo dos recursos e reduzir custos.",
     },
   },
 ];
