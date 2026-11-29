@@ -1,0 +1,13 @@
+# Dependências e build do MCP server
+atv1/meu-mcp-server/node_modules/
+atv1/meu-mcp-server/build/
+
+# Progresso local do jogador (gerado pelo MCP)
+atv1/meu-mcp-server/erros-usuario.json
+
+# Configurações locais do Claude Code
+.claude/settings.local.json
+
+# Arquivos do sistema operacional
+Thumbs.db
+.DS_Store
