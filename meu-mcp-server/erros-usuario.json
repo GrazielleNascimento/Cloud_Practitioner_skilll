@@ -1,0 +1,16 @@
+[
+  {
+    "questionId": "q12",
+    "domain": 3,
+    "category": "Networking",
+    "erros": 1,
+    "ultimaAtualizacao": "2026-11-29T04:09:27.466Z"
+  },
+  {
+    "questionId": "q25",
+    "domain": 2,
+    "category": "Security & Compliance",
+    "erros": 1,
+    "ultimaAtualizacao": "2026-11-29T04:09:27.466Z"
+  }
+]

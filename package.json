@@ -1,0 +1,19 @@
+{
+  "name": "aws-clf-c02-concept-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo de estudo AWS Certified Cloud Practitioner (CLF-C02). Vanilla HTML/CSS/JS; o npm é usado apenas para tooling de CI.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "node scripts/lint.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "node scripts/build.js",
+    "test": "node --test tests/question-bank.test.js tests/game-scoring.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}

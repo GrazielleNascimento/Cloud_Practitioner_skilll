@@ -5,6 +5,10 @@ atv1/meu-mcp-server/build/
 # Progresso local do jogador (gerado pelo MCP)
 atv1/meu-mcp-server/erros-usuario.json
 
+# Dependências e saída do build (npm run build)
+node_modules/
+dist/
+
 # Configurações locais do Claude Code
 .claude/settings.local.json
 

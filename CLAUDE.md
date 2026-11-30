@@ -23,7 +23,14 @@ When creating, reviewing or expanding questions, follow the project skill `.clau
 
 ## Running
 
-No build step. Open `index.html` directly in a browser (works over `file://`). Syntax-check JS with `node --check app.js`.
+The app itself has no build step: open `index.html` directly in a browser (works over `file://`). npm is used only for tooling (`devDependencies`: TypeScript and `@types/node`):
+
+- `npm run lint`: `node --check` on every `.js` file.
+- `npm run typecheck`: `tsc --noEmit` with `checkJs` (JS stays JS; types come from JSDoc comments).
+- `npm run build`: validates the local assets referenced by `index.html` and copies the static site to `dist/`.
+- `npm test`: `node --test` on `tests/`. The tests run `questions.js` and `app.js` unchanged, in a `vm` context with a minimal DOM stub.
+
+CI (`.github/workflows/ci.yml`) runs these four scripts on Node 20.
 
 ## Architecture
 

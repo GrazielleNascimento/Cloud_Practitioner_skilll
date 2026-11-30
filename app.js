@@ -1,6 +1,14 @@
 (() => {
   "use strict";
 
+  /**
+   * @typedef {{ id: number, domain: number, category: string, question: string,
+   *   options: Record<string, string>, correctAnswer: string, explanation: string,
+   *   optionNotes: Record<string, string> }} Question
+   * @typedef {{ total: number, base: number, speed: number, streak: number }} Points
+   */
+
+  /** @type {Record<string, string>} */
   const DOMAINS = {
     1: "Conceitos de Nuvem",
     2: "Segurança e Conformidade",
@@ -17,6 +25,7 @@
   const STREAK_STEP = 20; // +20 por acerto seguido a partir do 2º
   const STREAK_MAX_BONUS = 100;
 
+  /** @param {string} sel @returns {any} */
   const $ = (sel) => document.querySelector(sel);
   const screens = {
     start: $("#start-screen"),
@@ -24,6 +33,11 @@
     result: $("#result-screen"),
   };
 
+  /**
+   * @type {{ deck: Question[], index: number,
+   *   answers: Array<{ question: Question, chosen: string, ok: boolean, pts: Points, ms: number }>,
+   *   score: number, streak: number, bestStreak: number, startedAt: number, timerId: any }}
+   */
   const state = {
     deck: [],
     index: 0,
@@ -35,19 +49,25 @@
     timerId: null,
   };
 
+  /** @param {number} x */
   const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  /** @param {number} ms */
   const fmtSeconds = (ms) => `${(ms / 1000).toFixed(1)}s`;
+  /** @param {number} n */
   const fmtPoints = (n) => n.toLocaleString("pt-BR");
   const elapsedMs = () => performance.now() - state.startedAt;
   const correctCount = () => state.answers.filter((a) => a.ok).length;
   const isAnswered = () => state.answers.length > state.index;
+  /** @param {string} key @returns {Question[]} */
   const poolFor = (key) =>
     key === "all" ? QUESTIONS : QUESTIONS.filter((q) => String(q.domain) === key);
 
+  /** @param {string} name */
   function showScreen(name) {
     for (const [key, el] of Object.entries(screens)) el.hidden = key !== name;
   }
 
+  /** @template T @param {T[]} list @returns {T[]} */
   function shuffle(list) {
     const a = [...list];
     for (let i = a.length - 1; i > 0; i--) {
@@ -59,6 +79,12 @@
 
   // Bônus de velocidade decresce linearmente entre 5 s e 45 s.
   // Bônus de sequência: +20 a partir do 2º acerto seguido, até +100.
+  /**
+   * @param {boolean} ok
+   * @param {number} ms
+   * @param {number} streakAfter
+   * @returns {Points}
+   */
   function scoreAnswer(ok, ms, streakAfter) {
     if (!ok) return { total: 0, base: 0, speed: 0, streak: 0 };
     const speed = Math.round(
@@ -111,13 +137,16 @@
       btn.append(title, sub);
       grid.append(btn);
     }
-    grid.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-filter]");
-      if (btn) startGame(btn.dataset.filter);
+    grid.addEventListener("click", (/** @type {MouseEvent} */ e) => {
+      const btn = /** @type {HTMLElement | null} */ (
+        /** @type {HTMLElement} */ (e.target).closest("button[data-filter]")
+      );
+      if (btn) startGame(btn.dataset.filter || "all");
     });
   }
 
   // ───────── Fluxo ─────────
+  /** @param {string} key */
   function startGame(key) {
     Object.assign(state, {
       deck: shuffle(poolFor(key)),
@@ -176,6 +205,7 @@
     startTimer();
   }
 
+  /** @param {string} letter */
   function selectAnswer(letter) {
     if (isAnswered()) return;
     const q = state.deck[state.index];
@@ -190,7 +220,7 @@
     state.score += pts.total;
     state.answers.push({ question: q, chosen: letter, ok, pts, ms });
 
-    document.querySelectorAll(".option").forEach((btn) => {
+    /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll(".option")).forEach((btn) => {
       btn.disabled = true;
       if (btn.dataset.letter === q.correctAnswer) btn.classList.add("correct");
       else if (btn.dataset.letter === letter) btn.classList.add("wrong");
@@ -208,6 +238,13 @@
     next.focus({ preventScroll: true });
   }
 
+  /**
+   * @param {Question} q
+   * @param {string} chosen
+   * @param {boolean} ok
+   * @param {Points} pts
+   * @param {number} ms
+   */
   function renderFeedback(q, chosen, ok, pts, ms) {
     const box = $("#feedback");
     box.className = `feedback ${ok ? "is-correct" : "is-wrong"}`;
@@ -323,7 +360,7 @@
   $("#quit-btn").addEventListener("click", renderResult);
   $("#restart-btn").addEventListener("click", () => showScreen("start"));
 
-  document.addEventListener("keydown", (e) => {
+  document.addEventListener("keydown", (/** @type {KeyboardEvent} */ e) => {
     if (screens.quiz.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
     const key = e.key.toUpperCase();
     const q = state.deck[state.index];
